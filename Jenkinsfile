@@ -42,20 +42,22 @@ pipeline {
             }
         }
 
-        stage('DockerHub Push') {
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'dockerhub-login-secondia',
-                    usernameVariable: 'DOCKER_USER',
-                    passwordVariable: 'DOCKER_PASS'
-                )]) {
-
-                    bat 'docker login -u %DOCKER_USER% --password-stdin' 
-                    bat 'docker push tejut1234/second-ia:latest'
-                    bat 'docker logout'
-                }
-            }
+        
+stage('DockerHub Push') {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'dockerhub-login-secondia',
+            usernameVariable: 'DOCKER_USER',
+            passwordVariable: 'DOCKER_PASS'
+        )]) {
+            bat '''
+                echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
+                docker push tejut1234/second-ia:latest
+                docker logout
+            '''
         }
+    }
+}
     }
 
     post {
