@@ -38,7 +38,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t tejuag/second-ia:latest .'
+                bat 'docker build -t tejut1234/second-ia:latest .'
             }
         }
 
@@ -50,10 +50,8 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
 
-                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
-
-                    bat 'docker push tejuag/second-ia:latest'
-
+                    bat 'docker login -u %DOCKER_USER% --password-stdin' 
+                    bat 'docker push tejut1234/second-ia:latest'
                     bat 'docker logout'
                 }
             }
@@ -67,11 +65,11 @@ pipeline {
         }
 
         success {
-            echo 'Pipeline completed successfully!'
+            echo 'SUCCESS: Maven, JUnit, SonarQube and DockerHub completed!'
         }
 
         failure {
-            echo 'Pipeline failed. Check Console Output.'
+            echo 'FAILED: Please check Console Output.'
         }
     }
 }
