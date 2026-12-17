@@ -3,12 +3,11 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK-21'
-        maven 'Maven-3.10'
+        jdk 'jdk21'
+        maven 'maven3'
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 git branch: 'main',
@@ -42,11 +41,9 @@ pipeline {
             junit allowEmptyResults: true,
                   testResults: 'target/surefire-reports/*.xml'
         }
-
         success {
             echo 'Second IA Pipeline Completed Successfully!'
         }
-
         failure {
             echo 'Second IA Pipeline Failed!'
         }
