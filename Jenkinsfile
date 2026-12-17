@@ -37,7 +37,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t YOUR_DOCKERHUB_USERNAME/second-ia:latest .'
+               bat 'docker build -t tejuag/second-ia:latest .'
             }
         }
 
