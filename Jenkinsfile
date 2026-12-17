@@ -8,6 +8,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 git branch: 'main',
@@ -37,7 +38,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-               bat 'docker build -t tejuag/second-ia:latest .'
+                bat 'docker build -t tejuag/second-ia:latest .'
             }
         }
 
@@ -48,8 +49,11 @@ pipeline {
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
+
                     bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
-                    bat 'docker push YOUR_DOCKERHUB_USERNAME/second-ia:latest'
+
+                    bat 'docker push tejuag/second-ia:latest'
+
                     bat 'docker logout'
                 }
             }
@@ -60,6 +64,14 @@ pipeline {
         always {
             junit allowEmptyResults: true,
                   testResults: 'target/surefire-reports/*.xml'
+        }
+
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check Console Output.'
         }
     }
 }
